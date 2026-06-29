@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import HomePage from '@/pages/HomePage'
+import QuotePage from '@/pages/QuotePage'
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <div className="pt-16">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/quote" element={<QuotePage />} />
         </Routes>
       </div>
       <Footer />

@@ -13,9 +13,9 @@ import type { ModelOptions } from './ModelConfig'
 const schema = z.object({
   customerName: z.string().min(2, 'Name must be at least 2 characters'),
   customerEmail: z.string().email('Enter a valid email address'),
-  customerPhone: z.string().optional().default(''),
+  customerPhone: z.string(),
   deliveryMethod: z.enum(['delivery', 'self-collection']),
-  notes: z.string().optional().default(''),
+  notes: z.string(),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -36,7 +36,7 @@ export function OrderForm({ open, onClose, onSubmitted, model, fileName, config,
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { deliveryMethod: 'delivery' },
+    defaultValues: { deliveryMethod: 'delivery', customerPhone: '', notes: '' },
   })
 
   const onSubmit = async (values: FormValues) => {
@@ -46,9 +46,9 @@ export function OrderForm({ open, onClose, onSubmitted, model, fileName, config,
       const params: OrderEmailParams = {
         customerName: values.customerName,
         customerEmail: values.customerEmail,
-        customerPhone: values.customerPhone ?? '',
+        customerPhone: values.customerPhone,
         deliveryMethod: values.deliveryMethod,
-        notes: values.notes ?? '',
+        notes: values.notes,
         fileName,
         dimensions: model.dimensions,
         config: { color: config.color, infillPercent: config.infillPercent, layerHeight: config.layerHeight },
