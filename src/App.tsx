@@ -4,6 +4,8 @@ import { Footer } from '@/components/layout/Footer'
 import HomePage from '@/pages/HomePage'
 import QuotePage from '@/pages/QuotePage'
 import GalleryPage from '@/pages/GalleryPage'
+import FAQPage from '@/pages/FAQPage'
+import TermsPage from '@/pages/TermsPage'
 
 export default function App() {
   return (
@@ -14,6 +16,8 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/quote" element={<QuotePage />} />
           <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/faq" element={<FAQPage />} />
+          <Route path="/terms" element={<TermsPage />} />
         </Routes>
       </div>
       <Footer />
