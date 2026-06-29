@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
@@ -12,4 +13,4 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./tests/setup.ts'],
   },
-})
+} as any)

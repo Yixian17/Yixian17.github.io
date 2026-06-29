@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    @apply dark bg-zinc-950 text-zinc-100 font-sans;
+    @apply bg-zinc-950 text-zinc-100 font-sans;
   }
   * {
     @apply border-zinc-800;
