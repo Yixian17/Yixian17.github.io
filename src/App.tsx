@@ -3,6 +3,7 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import HomePage from '@/pages/HomePage'
 import QuotePage from '@/pages/QuotePage'
+import GalleryPage from '@/pages/GalleryPage'
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/quote" element={<QuotePage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
         </Routes>
       </div>
       <Footer />
