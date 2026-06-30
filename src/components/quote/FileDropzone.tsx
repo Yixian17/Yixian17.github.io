@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Upload, AlertCircle, Loader2 } from 'lucide-react'
-import { parseSTLFile, type ParsedModel } from '@/lib/stl-parser'
+import { parseModelFile, type ParsedModel } from '@/lib/stl-parser'
 
 interface FileDropzoneProps {
   onFileParsed: (model: ParsedModel, file: File) => void
@@ -21,11 +21,7 @@ export function FileDropzone({ onFileParsed }: FileDropzoneProps) {
     setStatus('parsing')
     setErrorMessage('')
     try {
-      const ext = file.name.split('.').pop()?.toLowerCase()
-      if (ext !== 'stl') {
-        throw new Error('Volume estimation currently supports STL files only. OBJ and 3MF preview coming soon.')
-      }
-      const model = await parseSTLFile(file)
+      const model = await parseModelFile(file)
       onFileParsed(model, file)
     } catch (err) {
       setStatus('error')
