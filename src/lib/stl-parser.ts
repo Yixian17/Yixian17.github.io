@@ -49,7 +49,8 @@ function extractMergedGeometry(group: THREE.Group): THREE.BufferGeometry {
   if (geometries.length === 0) throw new Error('No printable geometry found in file.')
   if (geometries.length === 1) return geometries[0]
   const merged = mergeGeometries(geometries)
-  if (!merged) throw new Error('No printable geometry found in file.')
+  geometries.forEach(g => g.dispose())
+  if (!merged) throw new Error('Could not combine meshes in this file: the objects have incompatible vertex attributes. Try re-exporting with consistent normals/UVs, or contact us for help.')
   return merged
 }
 

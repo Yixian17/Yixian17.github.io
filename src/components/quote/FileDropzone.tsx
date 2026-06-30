@@ -42,7 +42,7 @@ export function FileDropzone({ onFileParsed }: FileDropzoneProps) {
     <div className="w-full max-w-2xl mx-auto">
       <div
         {...getRootProps()}
-        className={`relative rounded-2xl border-2 border-dashed p-16 text-center transition-all duration-200 ${
+        className={`relative min-h-[240px] rounded-2xl border-2 border-dashed text-center transition-all duration-200 ${
           isParsing
             ? 'border-brand-500 bg-brand-900/20 pointer-events-none opacity-60'
             : 'cursor-pointer ' + (isDragActive ? 'border-brand-500 bg-brand-900/20' : 'border-zinc-700 bg-zinc-900/50 hover:border-zinc-500 hover:bg-zinc-900')
@@ -51,12 +51,12 @@ export function FileDropzone({ onFileParsed }: FileDropzoneProps) {
         <input {...getInputProps()} />
         <AnimatePresence>
           {isParsing ? (
-            <motion.div key="parsing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-4">
+            <motion.div key="parsing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 flex flex-col items-center justify-center gap-4">
               <Loader2 className="w-12 h-12 text-brand-500 animate-spin" />
               <p className="text-zinc-300 font-medium">Analysing your model…</p>
             </motion.div>
           ) : (
-            <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-4">
+            <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 flex flex-col items-center justify-center gap-4">
               <Upload className={`w-12 h-12 ${isDragActive ? 'text-brand-500' : 'text-zinc-500'}`} />
               <div>
                 <p className="text-zinc-200 font-semibold text-lg mb-1">
