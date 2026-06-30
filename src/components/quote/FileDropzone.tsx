@@ -14,6 +14,7 @@ const MAX_SIZE_BYTES = 50 * 1024 * 1024
 export function FileDropzone({ onFileParsed }: FileDropzoneProps) {
   const [status, setStatus] = useState<'idle' | 'parsing' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
+  const isParsing = status === 'parsing'
 
   const onDrop = useCallback(async (acceptedFiles: File[]) => {
     const file = acceptedFiles[0]
@@ -34,19 +35,22 @@ export function FileDropzone({ onFileParsed }: FileDropzoneProps) {
     accept: ACCEPTED_TYPES,
     maxFiles: 1,
     maxSize: MAX_SIZE_BYTES,
+    disabled: isParsing,
   })
 
   return (
     <div className="w-full max-w-2xl mx-auto">
       <div
         {...getRootProps()}
-        className={`relative cursor-pointer rounded-2xl border-2 border-dashed p-16 text-center transition-all duration-200 ${
-          isDragActive ? 'border-brand-500 bg-brand-900/20' : 'border-zinc-700 bg-zinc-900/50 hover:border-zinc-500 hover:bg-zinc-900'
+        className={`relative rounded-2xl border-2 border-dashed p-16 text-center transition-all duration-200 ${
+          isParsing
+            ? 'border-brand-500 bg-brand-900/20 pointer-events-none opacity-60'
+            : 'cursor-pointer ' + (isDragActive ? 'border-brand-500 bg-brand-900/20' : 'border-zinc-700 bg-zinc-900/50 hover:border-zinc-500 hover:bg-zinc-900')
         }`}
       >
         <input {...getInputProps()} />
-        <AnimatePresence mode="wait">
-          {status === 'parsing' ? (
+        <AnimatePresence>
+          {isParsing ? (
             <motion.div key="parsing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-4">
               <Loader2 className="w-12 h-12 text-brand-500 animate-spin" />
               <p className="text-zinc-300 font-medium">Analysing your model…</p>
