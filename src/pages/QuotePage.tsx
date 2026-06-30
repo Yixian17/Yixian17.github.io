@@ -61,7 +61,7 @@ export default function QuotePage() {
             <motion.div key="configure" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="grid lg:grid-cols-2 gap-8 items-start">
               <div className="space-y-6">
                 <ModelViewer geometry={model.geometry} />
-                <div className="text-sm text-zinc-500 text-center">Drag to rotate · Scroll to zoom · Right-click to pan</div>
+                <div className="text-sm text-zinc-500 text-center">Left drag to rotate · Scroll to zoom · Right drag to pan</div>
               </div>
               <div className="space-y-6">
                 <ModelConfig value={options} onChange={setOptions} />
