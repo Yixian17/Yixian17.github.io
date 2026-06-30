@@ -5,17 +5,17 @@ const STEPS = [
   {
     icon: Upload,
     title: 'Upload Your File',
-    description: 'Drop your STL, OBJ, or 3MF file onto our quote page. We support all major 3D file formats.',
+    description: 'Drop your STL, OBJ, or 3MF file onto our quote page. We support most 3D file formats.',
   },
   {
     icon: Calculator,
     title: 'Get an Instant Estimate',
-    description: 'Our tool reads your file dimensions and calculates a transparent price estimate in seconds.',
+    description: 'Our tool reads your design dimensions and calculates a price estimate in seconds.',
   },
   {
     icon: Package,
     title: 'We Print & Deliver',
-    description: 'Place your order via email. We print in PLA and offer home delivery or self-collection.',
+    description: 'Place your order via email. We print in PLA and offer both home delivery or self-collection.',
   },
 ]
 
@@ -30,7 +30,7 @@ export function HowItWorks() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">How It Works</h2>
-          <p className="text-zinc-400 text-lg">Three simple steps from file to finished print.</p>
+          <p className="text-zinc-400 text-lg">Three simple steps from submission to completion.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8">

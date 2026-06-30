@@ -30,7 +30,15 @@ export function ModelViewer({ geometry }: ModelViewerProps) {
           <Model geometry={geometry} />
           <Environment preset="studio" />
         </Suspense>
-        <OrbitControls makeDefault enableDamping dampingFactor={0.05} />
+        <OrbitControls
+          makeDefault
+          enableDamping
+          dampingFactor={0.15}
+          rotateSpeed={0.6}
+          zoomSpeed={0.8}
+          minDistance={1.5}
+          maxDistance={12}
+        />
         <GizmoHelper alignment="bottom-right" margin={[60, 60]}>
           <GizmoViewport />
         </GizmoHelper>

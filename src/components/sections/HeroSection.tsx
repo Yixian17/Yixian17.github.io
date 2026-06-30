@@ -22,7 +22,7 @@ export function HeroSection() {
           {SITE_CONFIG.tagline}
         </h1>
         <p className="text-zinc-400 text-lg md:text-xl mb-10 max-w-xl mx-auto">
-          Upload your STL file, get an instant price estimate, and we&apos;ll print and deliver it to you.
+          Upload your STL file, get an instant price estimate, and we&apos;ll print it for you.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild size="lg" className="bg-brand-600 hover:bg-brand-700 text-white text-base px-8">
