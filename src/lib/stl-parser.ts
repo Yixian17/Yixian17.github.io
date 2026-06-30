@@ -36,11 +36,14 @@ export function normalizeGeometryForDisplay(source: THREE.BufferGeometry): THREE
 }
 
 function extractMergedGeometry(group: THREE.Group): THREE.BufferGeometry {
+  group.updateWorldMatrix(true, true)
   const geometries: THREE.BufferGeometry[] = []
   group.traverse((child) => {
     const mesh = child as THREE.Mesh
     if (mesh.isMesh && mesh.geometry) {
-      geometries.push(mesh.geometry as THREE.BufferGeometry)
+      const cloned = (mesh.geometry as THREE.BufferGeometry).clone()
+      cloned.applyMatrix4(mesh.matrixWorld)
+      geometries.push(cloned)
     }
   })
   if (geometries.length === 0) throw new Error('No printable geometry found in file.')
