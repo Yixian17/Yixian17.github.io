@@ -51,16 +51,17 @@ function extractMergedGeometry(group: THREE.Group): THREE.BufferGeometry {
 }
 
 function buildModelFromGeometry(geometry: THREE.BufferGeometry): ParsedModel {
-  geometry.computeBoundingBox()
-  const bb = geometry.boundingBox!
+  const flat = geometry.index ? geometry.toNonIndexed() : geometry
+  flat.computeBoundingBox()
+  const bb = flat.boundingBox!
   return {
-    geometry,
+    geometry,  // keep original geometry for 3D display
     dimensions: {
       x: bb.max.x - bb.min.x,
       y: bb.max.y - bb.min.y,
       z: bb.max.z - bb.min.z,
     },
-    volumeCm3: computeVolumeFromPositions(geometry.attributes.position.array as Float32Array),
+    volumeCm3: computeVolumeFromPositions(flat.attributes.position.array as Float32Array),
   }
 }
 

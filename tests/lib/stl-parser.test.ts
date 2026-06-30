@@ -18,7 +18,13 @@ vi.mock('three/addons/loaders/3MFLoader.js', async () => {
   const { BufferGeometry, BufferAttribute, Group, Mesh } = await import('three')
   function makeGroup() {
     const geo = new BufferGeometry()
-    geo.setAttribute('position', new BufferAttribute(new Float32Array([0, 0, 0, 10, 0, 0, 0, 10, 0]), 3))
+    // unique vertex pool (indexed geometry, as ThreeMFLoader actually produces)
+    geo.setAttribute('position', new BufferAttribute(new Float32Array([
+      0, 0, 0,
+      10, 0, 0,
+      0, 10, 0,
+    ]), 3))
+    geo.setIndex([0, 1, 2])
     const group = new Group()
     group.add(new Mesh(geo))
     return group
